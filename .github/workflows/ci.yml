@@ -22,6 +22,8 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
     - run: npm install
+    # The published minecraft-data has no 26.3 or 26.4 data yet: take both from our fork's estate-26.4 branch.
+    - run: cd node_modules/minecraft-data && mv minecraft-data minecraft-data-old && git clone -b estate-26.4 --depth 1 https://github.com/Crash-Testers-Anonymous/minecraft-data && node bin/generate_data.js
     - run: npm test
 
   # Stable branch-protection check; every required matrix job must pass.
