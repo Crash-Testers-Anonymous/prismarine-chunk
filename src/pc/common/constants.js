@@ -35,6 +35,9 @@ const MAX_BITS_PER_BIOME = 3
 
 const GLOBAL_BITS_PER_BIOME = 6
 
+// 26.4+ per-block biomes: palettes up to 8 bits (like block states), global above
+const MAX_BITS_PER_FULL_BIOME = 8
+
 module.exports = {
   CHUNK_HEIGHT,
   CHUNK_WIDTH,
@@ -48,5 +51,6 @@ module.exports = {
   BIOME_SECTION_VOLUME,
   MIN_BITS_PER_BIOME,
   MAX_BITS_PER_BIOME,
-  GLOBAL_BITS_PER_BIOME
+  GLOBAL_BITS_PER_BIOME,
+  MAX_BITS_PER_FULL_BIOME
 }
